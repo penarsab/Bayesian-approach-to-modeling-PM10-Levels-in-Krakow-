@@ -1,0 +1,6 @@
+pandas
+matplotlib
+cmdstanpy
+arviz
+scikit-learn
+jupyter
