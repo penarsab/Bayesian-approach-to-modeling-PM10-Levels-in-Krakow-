@@ -1,6 +1,6 @@
 data {
   int<lower=0> N;
-  int<lower=1, upper=4> season[N];
+  array[N] int<lower=1, upper=4> season;
   vector[N] temp;
   vector[N] humidity;
   vector[N] wind_speed;
