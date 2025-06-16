@@ -33,3 +33,34 @@ The final dataset was constructed by merging two independent sources:
 - **Air pollution data** were obtained from the official Polish government website: [https://powietrze.gios.gov.pl](https://powietrze.gios.gov.pl)
 
 After preprocessing, the two datasets were merged based on their timestamps to form a unified dataset for modeling and analysis.
+
+
+#### DAG and Confounding Structures
+
+The following Directed Acyclic Graph (DAG) illustrates the assumed causal structure between meteorological variables, seasonal effects, and PM10 concentration:
+
+![DAG](dag_pm10_advanced.png)
+
+#### DAG Explanation
+
+- `Season` influences meteorological conditions like temperature, humidity, pressure, and wind speed.
+- These weather features in turn influence PM10 levels.
+- Additionally, season may have a **direct effect** on PM10 due to factors such as heating practices or vegetation cycles.
+
+#### Confounding Structures
+
+- **Fork:**  
+  `Season → Temperature` and `Season → PM10`  
+  → Season is a common cause of both; it must be included in the model to avoid confounding.
+
+- **Pipe:**  
+  `Season → Humidity → PM10`  
+  → If we control for humidity, we block the indirect path from season to PM10. This is usually desirable unless we are interested in total effect.
+
+- **Collider:**  
+  If there were a path like:  
+  `Wind Speed → PM10 ← Temperature`  
+  and we conditioned on PM10, it would create spurious association between wind and temperature.  
+  But our model does **not** condition on PM10, so this is not a concern here.
+
+The DAG justifies the structure of both baseline and extended models and helps ensure that we include necessary confounders without introducing bias from conditioning on colliders.
