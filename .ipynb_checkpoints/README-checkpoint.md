@@ -15,7 +15,7 @@ A statistical model capable of estimating PM10 levels from weather-related featu
 
 The model may also be extended to include spatial or temporal effects, or integrated with satellite and industrial emissions data for more comprehensive predictions.
 
-#### Dataset Description
+### Dataset Description
 
 The dataset used in this project contains weather and air pollution data for the city of Kraków in the year 2023. It consists of the following columns:
 
@@ -64,3 +64,23 @@ The following Directed Acyclic Graph (DAG) illustrates the assumed causal struct
   But our model does **not** condition on PM10, so this is not a concern here.
 
 The DAG justifies the structure of both baseline and extended models and helps ensure that we include necessary confounders without introducing bias from conditioning on colliders.
+
+
+### Data Preprocessing
+
+Before fitting the Bayesian models, a number of preprocessing steps were applied to clean and structure the dataset. These steps ensure that the inputs are numerical, consistent, and ready for modeling in Stan.
+
+#### 1. Selecting relevant columns
+Only a subset of columns was retained:
+- `datetime` – to extract seasonal information,
+- `PM10` – the target variable,
+- `temp`, `humidity`, `windspeed`, `sealevelpressure` – meteorological predictors.
+
+#### 2. Handling missing values
+All rows containing missing values in the selected columns were dropped using `.dropna()`. Since Bayesian models in Stan do not handle missing data natively, removing them ensures stability and correctness of sampling.
+
+#### 3. Fixing decimal format in PM10
+The PM10 column contained values with commas instead of periods as decimal separators (e.g. `57,35`). These were converted to proper floating-point numbers using:
+```python
+data['PM10'] = data['PM10'].astype(str).str.replace(',', '.').astype(float)
+
