@@ -4,7 +4,7 @@ data {
   vector[N] humidity;
   vector[N] wind_speed;
   vector[N] pressure;
-  vector[N] pm25;
+  vector[N] pm10;
 }
 parameters {
   real alpha;
@@ -15,5 +15,15 @@ model {
   alpha ~ normal(0, 5);
   beta ~ normal(0, 2);
   sigma ~ exponential(1);
-  pm25 ~ normal(alpha + beta[1] * temp + beta[2] * humidity + beta[3] * wind_speed + beta[4] * pressure, sigma);
+
+  pm10 ~ normal(alpha + beta[1] * temp + beta[2] * humidity + beta[3] * wind_speed + beta[4] * pressure, sigma);
 }
+
+generated quantities {
+  vector[N] log_lik;
+  for (n in 1:N) {
+    log_lik[n] = normal_lpdf(pm10[n] | alpha + beta[1] * temp[n] + beta[2] * humidity[n] +
+                                        beta[3] * wind_speed[n] + beta[4] * pressure[n], sigma);
+  }
+}
+

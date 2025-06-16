@@ -1,26 +1,32 @@
-from daft import PGM
-import matplotlib.pyplot as plt
+from graphviz import Digraph
 
-# Tworzymy DAG
-pgm = PGM()
+dot = Digraph(comment='Bayesian PM10 DAG')
 
-# Węzły objaśniające
-pgm.add_node("temp", "Temperature", 0, 2)
-pgm.add_node("hum", "Humidity", 1, 2)
-pgm.add_node("wind", "Wind Speed", 2, 2)
-pgm.add_node("press", "Pressure", 3, 2)
-pgm.add_node("season", "Season", 1.5, 1)
-pgm.add_node("pm10", "PM10", 1.5, 0)
+# Obserwowalne zmienne wejściowe
+dot.node('T', 'Temperature')
+dot.node('H', 'Humidity')
+dot.node('P', 'Pressure')
+dot.node('W', 'Wind Speed')
+dot.node('S', 'Season')
 
-# Krawędzie (wpływy)
-pgm.add_edge("temp", "pm10")
-pgm.add_edge("hum", "pm10")
-pgm.add_edge("wind", "pm10")
-pgm.add_edge("press", "pm10")
-pgm.add_edge("season", "pm10")
+# Zmienna latentna
+dot.node('I', 'Inversion Risk', style='dashed')
 
-# Styl
-pgm.render()
-plt.tight_layout()
-plt.savefig("dag_pm10.png")
-plt.show()
+# Zmienna zależna
+dot.node('Y', 'PM10', shape='doublecircle')
+
+# Krawędzie przyczynowe
+dot.edge('T', 'I')
+dot.edge('H', 'I')
+dot.edge('P', 'I')
+dot.edge('I', 'Y')
+
+dot.edge('W', 'Y')
+dot.edge('T', 'Y')
+dot.edge('H', 'Y')
+dot.edge('P', 'Y')
+dot.edge('S', 'Y')
+
+# Eksport i otwarcie
+dot.render('dag_pm10_advanced', format='png', cleanup=True)
+dot.view()

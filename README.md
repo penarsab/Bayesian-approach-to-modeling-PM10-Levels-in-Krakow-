@@ -1,28 +1,16 @@
-# Krakow Air Quality Bayesian Modeling
+### Problem Formulation
 
-This project analyzes air pollution in Krakow using Bayesian regression models with Stan via cmdstanpy. Data come from Kaggle's [Poland Air Quality Monitoring Dataset (2017–2023)](https://www.kaggle.com/datasets/podsulgerut/poland-air-quality-monitoring-dataset).
+#### What is the goal of this project?
 
-## Setup
-1. Install Docker.
-2. Build the container:
-   ```bash
-   docker build -t krakow_air_quality .
-   ```
-3. Download the dataset via Kaggle CLI (requires API credentials):
-   ```bash
-   ./download_data.sh
-   ```
-4. Start the notebook server:
-   ```bash
-   docker run -p 8888:8888 -it krakow_air_quality
-   ```
+The aim of this project is to build a **Bayesian linear regression model** that predicts the concentration of **PM10 particulate matter** in the air in Kraków based on meteorological data. PM10 (particulate matter with diameter ≤10 micrometers) is a major air pollutant and poses serious health risks, especially in densely populated urban areas and during the heating season.
 
-## Contents
-- `analysis.ipynb` – main notebook with data cleaning, Bayesian modeling, prior/posterior analysis and model comparison.
-- `models/base_regression.stan` – linear regression model for PM2.5.
-- `models/season_regression.stan` – model with additional seasonal effect.
-- `Dockerfile` – container definition.
-- `download_data.sh` – helper script to fetch the dataset from Kaggle.
-- `requirements.txt` – Python dependencies.
+#### Why build a predictive model?
 
-Place downloaded data inside the `data/` directory before running the notebook.
+A statistical model capable of estimating PM10 levels from weather-related features can be useful in multiple domains:
+- **Public health alerts** – early warnings for citizens about dangerous air quality levels;
+- **Urban transportation planning** – temporary restrictions on vehicle traffic during peak pollution days;
+- **Policy evaluation** – assessing whether implemented anti-smog policies are effective;
+- **Environmental monitoring and forecasting** – helping to simulate long-term pollution trends;
+- **Educational and research purposes** – as a transparent, data-driven example of environmental modeling.
+
+The model may also be extended to include spatial or temporal effects, or integrated with satellite and industrial emissions data for more comprehensive predictions.

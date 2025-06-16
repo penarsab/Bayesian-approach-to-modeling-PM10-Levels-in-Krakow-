@@ -4,3 +4,4 @@ cmdstanpy
 arviz
 scikit-learn
 jupyter
+daft

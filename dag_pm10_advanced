@@ -1,0 +1,19 @@
+// Bayesian PM10 DAG
+digraph {
+	T [label=Temperature]
+	H [label=Humidity]
+	P [label=Pressure]
+	W [label="Wind Speed"]
+	S [label=Season]
+	I [label="Inversion Risk" style=dashed]
+	Y [label=PM10 shape=doublecircle]
+	T -> I
+	H -> I
+	P -> I
+	I -> Y
+	W -> Y
+	T -> Y
+	H -> Y
+	P -> Y
+	S -> Y
+}
